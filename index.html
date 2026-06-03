@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTF forside – mockup med SoMe-seksjon</title>
+<link href="https://fonts.googleapis.com/css2?family=Signika:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mtf-blue:#004d9d; --mtf-blue-dark:#003a78; --mtf-blue-tint:#e6eef7;
+  --mtf-red:#ff0000; --mtf-red-dark:#a31a16;
+  --mtf-green:#afa852; --mtf-green-tint:#f0efdf;
+  --mtf-ink:#1d252b; --mtf-dark:#243140; --mtf-muted:#5b6671;
+  --mtf-line:#d9dee3; --mtf-bg:#f4f6f8; --mtf-white:#fff;
+  --mtf-font-head:'Signika','Segoe UI',Arial,sans-serif;
+  --mtf-font-body:'Lora',Georgia,serif;
+  --mtf-radius:10px; --mtf-radius-sm:6px;
+  --mtf-shadow:0 6px 24px rgba(29,37,43,.10); --mtf-shadow-sm:0 2px 8px rgba(29,37,43,.08);
+  --mtf-maxw:1080px;
+  /* platform-farger */
+  --fb:#1877f2; --li:#0a66c2;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--mtf-font-body);color:var(--mtf-ink);background:var(--mtf-bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--mtf-font-head);color:var(--mtf-blue);line-height:1.15;font-weight:600;margin:0 0 16px}
+h1{font-size:clamp(2rem,4.5vw,3.1rem);font-weight:700}
+h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 16px}
+a{color:var(--mtf-blue);text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:var(--mtf-maxw);margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--mtf-font-head);font-weight:600;font-size:1rem;line-height:1;padding:13px 24px;border:2px solid transparent;border-radius:var(--mtf-radius-sm);cursor:pointer;text-decoration:none;transition:.15s}
+.btn--primary{background:var(--mtf-blue);color:#fff}
+.btn--primary:hover{background:var(--mtf-blue-dark)}
+.btn--accent{background:var(--mtf-red);color:#fff}
+.btn--accent:hover{background:var(--mtf-red-dark)}
+.btn--ghost{background:transparent;color:var(--mtf-blue);border-color:var(--mtf-blue)}
+.btn--ghost:hover{background:var(--mtf-blue-tint)}
+.tag{display:inline-block;font-family:var(--mtf-font-head);font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--mtf-red);padding:5px 12px;border-radius:100px}
+
+/* ---- mockup-banner ---- */
+.mock-note{background:var(--mtf-ink);color:#fff;font-family:var(--mtf-font-head);font-size:.85rem;text-align:center;padding:9px 16px}
+.mock-note strong{color:#ffd84d}
+
+/* ---- header ---- */
+.site-head{background:#fff;border-bottom:1px solid var(--mtf-line);position:sticky;top:0;z-index:20}
+.site-head .container{display:flex;align-items:center;justify-content:space-between;height:74px}
+.site-head img{height:34px}
+.nav{display:flex;gap:26px;align-items:center;font-family:var(--mtf-font-head);font-weight:500}
+.nav a{color:var(--mtf-ink)}
+.nav a:hover{color:var(--mtf-blue)}
+@media(max-width:780px){.nav{display:none}}
+
+/* ---- hero ---- */
+.hero{background:linear-gradient(120deg,var(--mtf-blue) 0%,var(--mtf-blue-dark) 100%);color:#fff;padding:78px 0}
+.hero h1{color:#fff;max-width:780px}
+.hero p{font-size:1.15rem;max-width:620px;opacity:.92}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero .btn--ghost{color:#fff;border-color:rgba(255,255,255,.6)}
+.hero .btn--ghost:hover{background:rgba(255,255,255,.12)}
+
+/* ---- generic section ---- */
+.section{padding:72px 0}
+.section--tint{background:var(--mtf-white)}
+.section-head{text-align:center;max-width:680px;margin:0 auto 44px}
+.section-head p{color:var(--mtf-muted);font-size:1.08rem}
+
+/* ---- erfaring split ---- */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.split .media{background:var(--mtf-blue-tint);border-radius:var(--mtf-radius);min-height:300px;background-size:cover;background-position:center}
+@media(max-width:780px){.split{grid-template-columns:1fr}}
+
+/* ---- strip ---- */
+.strip{background:var(--mtf-green-tint);text-align:center;padding:40px 0}
+.strip h2{color:var(--mtf-ink);margin:0}
+
+/* ================= SOCIAL SECTION ================= */
+.social{background:var(--mtf-bg);padding:74px 0;border-top:1px solid var(--mtf-line)}
+.social-follow{display:flex;gap:12px;justify-content:center;margin-top:6px}
+.social-follow .btn{font-size:.95rem;padding:11px 20px}
+.btn--fb{background:var(--fb);color:#fff}
+.btn--li{background:var(--li);color:#fff}
+.btn--fb:hover,.btn--li:hover{filter:brightness(.92)}
+
+.feeds{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:46px}
+@media(max-width:820px){.feeds{grid-template-columns:1fr}}
+
+.feed-col-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.feed-col-head .ic{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none}
+.feed-col-head.fb .ic{background:var(--fb)}
+.feed-col-head.li .ic{background:var(--li)}
+.feed-col-head h3{margin:0;font-size:1.05rem;color:var(--mtf-ink)}
+.feed-col-head .handle{font-family:var(--mtf-font-head);font-size:.85rem;color:var(--mtf-muted)}
+.feed-col-head .auto{margin-left:auto;font-family:var(--mtf-font-head);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mtf-muted);border:1px solid var(--mtf-line);border-radius:100px;padding:4px 10px}
+
+.posts{display:flex;flex-direction:column;gap:16px}
+.post{background:#fff;border:1px solid var(--mtf-line);border-radius:var(--mtf-radius);box-shadow:var(--mtf-shadow-sm);overflow:hidden;transition:transform .12s ease,box-shadow .12s ease}
+.post:hover{transform:translateY(-2px);box-shadow:var(--mtf-shadow)}
+.post-top{display:flex;align-items:center;gap:11px;padding:14px 16px 0}
+.post-top .av{width:40px;height:40px;border-radius:50%;background:var(--mtf-blue);color:#fff;display:grid;place-items:center;font-family:var(--mtf-font-head);font-weight:700;font-size:.9rem;flex:none}
+.post-top .who{font-family:var(--mtf-font-head);font-weight:600;font-size:.92rem;color:var(--mtf-ink);line-height:1.2}
+.post-top .when{font-size:.78rem;color:var(--mtf-muted)}
+.post-top .pmark{margin-left:auto;font-size:1.05rem}
+.post-body{padding:12px 16px 14px;font-size:.95rem}
+.post-body p{margin:0}
+.post-img{width:100%;height:190px;object-fit:cover;background:var(--mtf-blue-tint)}
+.post-meta{display:flex;gap:18px;align-items:center;padding:11px 16px;border-top:1px solid var(--mtf-line);font-family:var(--mtf-font-head);font-size:.83rem;color:var(--mtf-muted)}
+.post-meta .react{color:var(--mtf-blue);font-weight:600}
+.post-link{display:block;padding:12px 16px;border-top:1px solid var(--mtf-line);font-family:var(--mtf-font-head);font-weight:600;font-size:.88rem}
+
+.feed-more{margin-top:18px;text-align:center}
+
+/* consent placeholder demo (Facebook auto-feed) */
+.consent{background:#fff;border:1px dashed var(--mtf-line);border-radius:var(--mtf-radius);padding:16px;text-align:center;font-size:.8rem;color:var(--mtf-muted);margin-bottom:16px}
+.consent strong{color:var(--mtf-ink);font-family:var(--mtf-font-head)}
+
+/* ---- nyheter ---- */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+@media(max-width:820px){.news-grid{grid-template-columns:1fr}}
+.news-card{background:#fff;border:1px solid var(--mtf-line);border-radius:var(--mtf-radius);overflow:hidden;box-shadow:var(--mtf-shadow-sm)}
+.news-card img{height:200px;width:100%;object-fit:cover}
+.news-card .body{padding:20px}
+.news-card .date{font-family:var(--mtf-font-head);font-size:.78rem;color:var(--mtf-muted)}
+.news-card h3{margin:6px 0 14px;font-size:1.05rem;color:var(--mtf-ink)}
+
+/* ---- tjenester ---- */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:820px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+.svc{background:#fff;border:1px solid var(--mtf-line);border-radius:var(--mtf-radius);padding:26px 18px;text-align:center}
+.svc .dot{width:54px;height:54px;border-radius:50%;background:var(--mtf-blue-tint);margin:0 auto 14px;display:grid;place-items:center;color:var(--mtf-blue);font-size:1.4rem}
+.svc h3{font-size:1rem;margin:0;color:var(--mtf-ink)}
+
+/* ---- footer ---- */
+.site-foot{background:var(--mtf-dark);color:#c8d0d8;padding:50px 0 30px;font-size:.92rem}
+.foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+.foot-social{display:flex;gap:12px}
+.foot-social a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;transition:.15s}
+.foot-social a:hover{background:var(--mtf-blue)}
+.svgi{width:1em;height:1em;fill:currentColor}
+</style>
+</head>
+<body>
+
+<div class="mock-note">MOCKUP · innholdet i SoMe-seksjonen er <strong>plassholder-poster</strong> (basert på MTFs reelle temaer) — byttes ut med live Facebook-feed + kuraterte LinkedIn-poster ved publisering.</div>
+
+<!-- HEADER -->
+<header class="site-head">
+  <div class="container">
+    <img src="brand/assets/mtf-logo.png" alt="Moss Transportforum">
+    <nav class="nav">
+      <a href="#">Tjenester</a>
+      <a href="#">Om oss</a>
+      <a href="#">Bærekraft</a>
+      <a href="#">Nyheter</a>
+      <a class="btn btn--accent" href="#" style="padding:10px 18px">Be om pris</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <h1>Effektiv transport og logistikk. Vi leverer over hele Norge.</h1>
+    <p>Skreddersydde løsninger med sikker levering og personlig service — bygget på erfaring og fremtidsrettet teknologi.</p>
+    <div class="hero-actions">
+      <a class="btn btn--accent" href="#">Be om pris</a>
+      <a class="btn btn--ghost" href="#">Sporing</a>
+    </div>
+  </div>
+</section>
+
+<!-- ERFARING -->
+<section class="section section--tint">
+  <div class="container split">
+    <div>
+      <span class="tag">Erfaring siden 1986</span>
+      <h2 style="margin-top:14px">Erfaring og kompetanse som gir lønnsom transport</h2>
+      <p>Vi tilbyr skreddersydde transport- og logistikkløsninger med sikker levering og personlig service. Bærekraft og moderne løsninger står sentralt i vårt arbeid — fra elektrifisering og smart lading til egen strømproduksjon på terminalen.</p>
+      <a class="btn btn--ghost" href="#">Kontakt oss</a>
+    </div>
+    <div class="media" style="background-image:url('https://mtf.no/wp-content/uploads/2026/06/reCONIC-scaled.jpg')"></div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="container"><h2>Vi leverer som avtalt – raskt, trygt og enkelt</h2></div>
+</div>
+
+<!-- ============ NY SEKSJON: SOSIALE MEDIER ============ -->
+<section class="social" id="some">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:14px">
+      <span class="tag" style="background:var(--mtf-blue)">Følg oss</span>
+      <h2 style="margin-top:14px">Følg oss i sosiale medier</h2>
+      <p>Siste nytt fra hverdagen vår – grønn omstilling, leveranser og folkene bak. Følg med på LinkedIn og Facebook.</p>
+      <div class="social-follow">
+        <a class="btn btn--li" href="#" target="_blank" rel="noopener">
+          <svg class="svgi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          Følg på LinkedIn
+        </a>
+        <a class="btn btn--fb" href="#" target="_blank" rel="noopener">
+          <svg class="svgi" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
+          Følg på Facebook
+        </a>
+      </div>
+    </div>
+
+    <div class="feeds">
+      <!-- LINKEDIN (kuratert) -->
+      <div>
+        <div class="feed-col-head li">
+          <span class="ic"><svg class="svgi" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span>
+          <div>
+            <h3>LinkedIn</h3>
+            <div class="handle">Moss Transportforum</div>
+          </div>
+          <span class="auto">Kuratert</span>
+        </div>
+
+        <div class="posts">
+          <article class="post">
+            <div class="post-top">
+              <div class="av">MTF</div>
+              <div><div class="who">Moss Transportforum</div><div class="when">20. mai 2026</div></div>
+              <span class="pmark">🎉</span>
+            </div>
+            <div class="post-body"><p>I 2026 fyller vi <strong>40 år</strong>! Fra transporthistorie til fremtidens logistikk – vi gleder oss til å markere reisen sammen med kunder, sjåfører og samarbeidspartnere. Mer kommer. 🚛⚡</p></div>
+            <div class="post-meta"><span class="react">👏 210</span><span>14 kommentarer</span><span>19 delinger</span></div>
+            <a class="post-link" href="#" target="_blank" rel="noopener">Les hele innlegget på LinkedIn →</a>
+          </article>
+
+          <article class="post">
+            <div class="post-top">
+              <div class="av">MTF</div>
+              <div><div class="who">Moss Transportforum</div><div class="when">9. april 2026</div></div>
+              <span class="pmark">⚡</span>
+            </div>
+            <img class="post-img" src="https://mtf.no/wp-content/uploads/2026/04/Lyko-Half-495x400.jpg" alt="Elektrisk lastebil">
+            <div class="post-body"><p>Elektriske lastebiler øker i Norge – men hva driver egentlig utviklingen? Vi deler erfaringene våre fra ladeinfrastrukturen på terminalen i Vålerveien.</p></div>
+            <div class="post-meta"><span class="react">👍 126</span><span>11 kommentarer</span><span>8 delinger</span></div>
+            <a class="post-link" href="#" target="_blank" rel="noopener">Les hele innlegget på LinkedIn →</a>
+          </article>
+        </div>
+        <div class="feed-more"><a class="btn btn--ghost" href="#" target="_blank" rel="noopener">Se mer på LinkedIn</a></div>
+      </div>
+
+      <!-- FACEBOOK (auto-feed) -->
+      <div>
+        <div class="feed-col-head fb">
+          <span class="ic"><svg class="svgi" viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></span>
+          <div>
+            <h3>Facebook</h3>
+            <div class="handle">Moss Transportforum</div>
+          </div>
+          <span class="auto">Live-feed</span>
+        </div>
+
+        <div class="consent">🔒 <strong>Facebook-feed lastes etter samtykke.</strong> I praksis vises her en «Klikk for å vise Facebook-innhold»-plassholder til besøkende godtar informasjonskapsler. (Demo viser feeden direkte.)</div>
+
+        <div class="posts">
+          <article class="post">
+            <div class="post-top">
+              <div class="av">MTF</div>
+              <div><div class="who">Moss Transportforum</div><div class="when">2. juni 2026</div></div>
+              <span class="pmark">♻️</span>
+            </div>
+            <img class="post-img" src="https://mtf.no/wp-content/uploads/2026/06/reCONIC-495x400.jpg" alt="Grønn tungtransport">
+            <div class="post-body"><p>Grønn tungtransport handler også om hvordan bilen er bygget 🚛 Vekt, materialer og produksjon teller like mye som drivlinjen. Slik tenker vi helhetlig på utslipp.</p></div>
+            <div class="post-meta"><span class="react">👍 56</span><span>9 kommentarer</span><span>4 delinger</span></div>
+            <a class="post-link" href="#" target="_blank" rel="noopener">Se innlegget på Facebook →</a>
+          </article>
+
+          <article class="post">
+            <div class="post-top">
+              <div class="av">MTF</div>
+              <div><div class="who">Moss Transportforum</div><div class="when">28. mai 2026</div></div>
+              <span class="pmark">☀️</span>
+            </div>
+            <div class="post-body"><p>Visste du at vi lader lastebilene med egenprodusert solenergi fra taket på terminalen? ☀️🔋 Smart lading og lavere utslipp – fremtidens transport tar form hos oss.</p></div>
+            <div class="post-meta"><span class="react">👍 41</span><span>6 kommentarer</span><span>5 delinger</span></div>
+            <a class="post-link" href="#" target="_blank" rel="noopener">Se innlegget på Facebook →</a>
+          </article>
+        </div>
+        <div class="feed-more"><a class="btn btn--ghost" href="#" target="_blank" rel="noopener">Se mer på Facebook</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NYHETER -->
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head"><h2>Nyheter og aktuelt</h2></div>
+    <div class="news-grid">
+      <article class="news-card">
+        <img src="https://mtf.no/wp-content/uploads/2026/06/reCONIC-495x400.jpg" alt="">
+        <div class="body"><div class="date">02.06.2026</div><h3>Grønn tungtransport handler også om hvordan bilen er bygget</h3><a href="#">Les mer →</a></div>
+      </article>
+      <article class="news-card">
+        <img src="https://mtf.no/wp-content/uploads/2026/04/Lyko-Half-495x400.jpg" alt="">
+        <div class="body"><div class="date">09.04.2026</div><h3>Elektriske lastebiler øker i Norge – hva driver utviklingen?</h3><a href="#">Les mer →</a></div>
+      </article>
+      <article class="news-card">
+        <img src="https://mtf.no/wp-content/uploads/2026/03/Valg-av-drivlinje-web-495x400.png" alt="">
+        <div class="body"><div class="date">01.03.2026</div><h3>Elektrifisering: Slik velger du riktig drivlinje</h3><a href="#">Les mer →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TJENESTER -->
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>Våre tjenester</h2></div>
+    <div class="svc-grid">
+      <div class="svc"><div class="dot">📦</div><h3>Budbil</h3></div>
+      <div class="svc"><div class="dot">🚚</div><h3>Distribusjon – stykkgods</h3></div>
+      <div class="svc"><div class="dot">🌍</div><h3>Spedisjon – fortolling</h3></div>
+      <div class="svc"><div class="dot">🏭</div><h3>Terminal og lager</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-foot">
+  <div class="container foot-grid">
+    <div>
+      <img src="brand/assets/mtf-logo.png" alt="Moss Transportforum" style="height:30px;filter:brightness(0) invert(1);margin-bottom:10px">
+      <div>Vålerveien 100 · Moss · post@mtf.no</div>
+    </div>
+    <div class="foot-social">
+      <a href="#" aria-label="LinkedIn"><svg class="svgi" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a href="#" aria-label="Facebook"><svg class="svgi" viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
